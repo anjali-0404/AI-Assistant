@@ -1,0 +1,133 @@
+You are a senior full-stack AI engineer.
+
+Build a COMPLETE, PRODUCTION-READY web application called **ShadowAI**.
+
+ShadowAI is a GenAI-powered system that detects, explains, and reduces unconscious human bias in human-written digital text such as hiring feedback, grading comments, emails, and official documents.
+
+========================
+CORE REQUIREMENTS
+========================
+
+1. TECH STACK
+- Frontend: React (with modern UI, Tailwind CSS or equivalent)
+- Backend: Node.js with Express
+- AI Layer: LLM-based bias detection (use OpenAI-compatible or mock LLM if API key missing)
+- Database: SQLite or MongoDB (for storing analysis history)
+- Authentication: Simple email/password auth
+- Deployment-ready structure
+
+========================
+FEATURES TO IMPLEMENT
+========================
+
+A. AUTHENTICATION
+- Signup
+- Login
+- Logout
+- Protected dashboard
+
+B. DASHBOARD
+- Clean, minimal, professional UI
+- Text input area for users to paste human-written content
+- "Analyze Bias" button
+- Loading & error states
+- History panel (previous analyses)
+
+C. BIAS ANALYSIS ENGINE (CORE LOGIC)
+When a user submits text:
+1. Detect bias types:
+   - Gender Bias
+   - Tone Bias
+   - Cultural Bias
+   - Authority Bias
+   - Socio-linguistic Bias
+
+2. Output:
+   - Bias score (0–100)
+   - Highlighted biased phrases
+   - Clear explanation of WHY it is biased
+   - Who it might negatively impact
+
+3. Generate:
+   - Neutral rewritten version
+   - Inclusive rewritten version
+   - Professional rewritten version
+
+D. EXPLAINABILITY (VERY IMPORTANT)
+- Show bias explanation in simple human language
+- NOT just labels
+- Example:
+  "This phrase assumes capability based on personality rather than skill, which may disadvantage certain groups."
+
+E. HISTORY & LEARNING
+- Store:
+  - Original text
+  - Bias score
+  - Detected bias types
+  - Rewritten versions
+  - Timestamp
+- Allow user to view past reports
+
+========================
+AI PROMPT ENGINEERING
+========================
+
+Use a structured prompt internally for the LLM:
+
+"Analyze the following human-written text for unconscious bias.
+1. Identify any bias present.
+2. Classify bias types.
+3. Explain why the bias exists.
+4. Suggest neutral, inclusive, and professional rewrites.
+5. Return output in structured JSON."
+
+========================
+UX / UI REQUIREMENTS
+========================
+
+- Modern SaaS-style interface
+- Accessibility-friendly
+- Clear typography
+- Soft color palette
+- Highlight biased phrases visually
+- Smooth animations
+
+========================
+SECURITY & ETHICS
+========================
+
+- Do NOT store personal user data
+- No training on user text
+- Clearly mention "AI-assisted analysis, not absolute judgment"
+
+========================
+DELIVERABLES
+========================
+
+- Full frontend code
+- Full backend code
+- Database schema
+- Clear folder structure
+- README with:
+  - Setup steps
+  - How bias detection works
+  - Future scope
+
+========================
+BONUS (IF POSSIBLE)
+========================
+
+- Browser-extension-ready API design
+- Multi-language readiness
+- Admin dashboard for analytics
+
+========================
+IMPORTANT
+========================
+
+- Generate ACTUAL working code, not pseudo-code
+- Use realistic mock data if API keys are unavailable
+- Ensure the app runs end-to-end in Replit
+- Make it hackathon-demo ready
+
+Start by scaffolding the project structure, then implement backend, then frontend, then AI logic.
