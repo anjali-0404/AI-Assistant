@@ -1,34 +1,34 @@
-import { analyses, type Analysis, type InsertAnalysis } from "@shared/schema";
-import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { users, type User, type UpsertUser } from "@shared/models/auth";
+import { db } from "../../db";
+import { eq } from "drizzle-orm";
 
-export interface IStorage {
-  createAnalysis(analysis: InsertAnalysis): Promise<Analysis>;
-  getAnalysesByUserId(userId: string): Promise<Analysis[]>;
-  getAnalysis(id: number): Promise<Analysis | undefined>;
+// Interface for auth storage operations
+// (IMPORTANT) These user operations are mandatory for Replit Auth.
+export interface IAuthStorage {
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
 }
 
-export class DatabaseStorage implements IStorage {
-  async createAnalysis(analysis: InsertAnalysis): Promise<Analysis> {
-    const [created] = await db.insert(analyses).values(analysis).returning();
-    return created;
+class AuthStorage implements IAuthStorage {
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
-  async getAnalysesByUserId(userId: string): Promise<Analysis[]> {
-    return db
-      .select()
-      .from(analyses)
-      .where(eq(analyses.userId, userId))
-      .orderBy(desc(analyses.createdAt));
-  }
-
-  async getAnalysis(id: number): Promise<Analysis | undefined> {
-    const [analysis] = await db
-      .select()
-      .from(analyses)
-      .where(eq(analyses.id, id));
-    return analysis;
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 }
 
-export const storage = new DatabaseStorage();
+export const authStorage = new AuthStorage();
